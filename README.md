@@ -6,11 +6,11 @@ Proximity/team voice chat client for Unreal Tournament 4.
 
 Grab the latest release from the [Releases page](https://github.com/CounterRebel/voicebypass-installer/releases/latest), or download directly:
 
-- **UT4 Voice Client V1.2.zip** — installer package
+- **UT4 Voice Client V1.1.zip** — installer package
 
 ## Installation
 
-1. Download and extract `UT4 Voice Client V1.2.zip`.
+1. Download and extract `UT4 Voice Client V1.1.zip`.
 2. Run `UT4VoiceClient-GUI-Installer.exe` (right-click → *Run as administrator* if prompted).
 3. If UT4 is installed in its default location, the installer will auto-detect the folder for you. If it isn't found automatically, you'll be asked to pick your UT4 installation folder manually.
 4. Follow the on-screen prompts to finish setup.
