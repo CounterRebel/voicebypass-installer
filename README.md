@@ -1,0 +1,32 @@
+# UT4 Voice Client
+
+Proximity/team voice chat client for Unreal Tournament 4.
+
+## Download
+
+Grab the latest release from the [Releases page](https://github.com/CounterRebel/voicebypass-installer/releases/latest), or download directly:
+
+- **UT4 Voice Client V1.0.zip** — installer package
+
+## Installation
+
+1. Download and extract `UT4 Voice Client V1.0.zip`.
+2. Run `UT4VoiceClient-GUI-Installer.exe` (right-click → *Run as administrator* if prompted).
+3. If UT4 is installed in its default location, the installer will auto-detect the folder for you. If it isn't found automatically, you'll be asked to pick your UT4 installation folder manually.
+4. Follow the on-screen prompts to finish setup.
+
+## Logging in
+
+This client requires logging into the master server to use the voice service:
+
+- On first run (or if asked again), you'll be prompted for your account credentials in a console window.
+- When typing your password, **no characters or asterisks will appear** — this is expected, the input is intentionally hidden for privacy. Just type your password and press **Enter**.
+
+## Notes
+
+- Windows SmartScreen/Defender may flag the installer or DLLs as "unknown" or suspicious on first download. This is a reputation-based warning common for new, unsigned-at-scale tools that perform DLL injection/hooking (required for voice features) — it is a false positive, not a confirmed malware detection.
+- The installer only creates a shortcut for repeating account setup ("UT4 Voice Account Setup"). It does **not** replace or create your game-launch shortcut — keep using your existing UT4 shortcut to launch the game.
+
+## Support
+
+If voice chat isn't working, make sure you only have **one instance of UT4 running** at a time, then relaunch. Report other issues in the Discord.
