@@ -22,6 +22,7 @@ This client requires logging into the master server to use the voice service:
 - On first setup, you'll be prompted for your account credentials in a console window.
 - Credentials are encrypted for your Windows user and used to refresh the game login automatically before each launch.
 - When typing your password, **no characters or asterisks will appear** — this is expected, the input is intentionally hidden for privacy. Just type your password and press **Enter**.
+- If automatic login can't complete (for example, saved credentials are missing or out of date), the **"UT4 Voice Client"** shortcut shows a warning explaining the problem and gives you the option to launch UT4 anyway.
 - Run **"UT4 Voice Account Setup"** again if you change your password or automatic login fails.
 
 ## Notes
