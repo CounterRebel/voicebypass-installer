@@ -30,7 +30,7 @@ This client requires logging into the master server to use the voice service:
 
 The **UT4 Community Convergence Launcher** shortcut checks the latest stable release before each launch. New signed client packages require confirmation; approve the Windows administrator prompt when required. Saved accounts are preserved. Updates never replace files while UT4 is running. If the check or installation fails, an error is shown and UT4 does not start.
 
-Convergence 1.0 uses internal package version 1.5.0.0 to remain newer than prior Voice Client builds. Existing installations will not receive it automatically until a new stable release is published. Release maintainers must build with an increasing internal package version using `tools\Build-VoiceClient.ps1` in the source repository and attach **UT4VoiceClient-update.zip** alongside the full installer ZIP. The updater verifies the publisher signature and every bundled file hash before installation; older clients without the updater need a one-time reinstall.
+Convergence 1.0 uses internal package version 1.5.0.1 to remain newer than prior Voice Client builds. Existing installations will not receive it automatically until a new stable release is published. Release maintainers must build with an increasing internal package version using `tools\Build-VoiceClient.ps1` in the source repository and attach **UT4VoiceClient-update.zip** alongside the full installer ZIP. The updater verifies the publisher signature and every bundled file hash before installation; older clients without the updater need a one-time reinstall.
 
 ## Notes
 
