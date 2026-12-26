@@ -30,10 +30,11 @@ This client requires logging into the master server to use the voice service:
 
 The **UT4 Community Convergence Launcher** shortcut checks the latest stable release before each launch. New signed client packages require confirmation; approve the Windows administrator prompt when required. Saved accounts are preserved. Updates never replace files while UT4 is running. If the check or installation fails, an error is shown and UT4 does not start.
 
-Convergence 1.0 now publishes internal package version 1.5.0.6. This release includes the production relay compatibility fix, automatic monthly key rotation, 48-hour relay and ticket log rotation, cross-launcher voice-ban enforcement, authoritative team routing, and production observer support. Existing installations receive this package only after the updater is attached to the latest stable release. Release maintainers build with an increasing internal package version using `tools\Build-VoiceClient.ps1` in the source repository and attach **UT4VoiceClient-update.zip** alongside the full installer ZIP. The updater verifies the publisher signature and every bundled file hash before installation; older clients without the updater need a one-time reinstall.
+Convergence 1.0 now publishes internal package version 1.5.0.7. This release includes the production relay compatibility fix, automatic monthly key rotation, 48-hour relay and ticket log rotation, cross-launcher voice-ban enforcement, authoritative team routing, production observer support, and hardened friends-list presence handling. Existing installations receive this package only after the updater is attached to the latest stable release. Release maintainers build with an increasing internal package version using `tools\Build-VoiceClient.ps1` in the source repository and attach **UT4VoiceClient-update.zip** alongside the full installer ZIP. The updater verifies the publisher signature and every bundled file hash before installation; older clients without the updater need a one-time reinstall.
 
 ## Latest release changes
 
+- Hardened the friends list: a friend whose account no longer resolves, a friend id that appears in two listings, or any malformed player id is now skipped instead of failing the entire list.
 - Restored compatibility between old and key-rotation-aware relay clients and servers.
 - Added production roster observation and fixed the relay observer-slot leak.
 - Added automatic ticket/key finalization and 48-hour log rotation for relay and ticket services.
