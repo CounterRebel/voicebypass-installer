@@ -30,11 +30,20 @@ This client requires logging into the master server to use the voice service:
 
 The **UT4 Community Convergence Launcher** shortcut checks the latest stable release before each launch. New signed client packages require confirmation; approve the Windows administrator prompt when required. Saved accounts are preserved. Updates never replace files while UT4 is running. If the check or installation fails, an error is shown and UT4 does not start.
 
-Convergence 1.0 uses internal package version 1.5.0.2 to remain newer than prior Voice Client builds. Existing installations will not receive it automatically until a new stable release is published. Release maintainers must build with an increasing internal package version using `tools\Build-VoiceClient.ps1` in the source repository and attach **UT4VoiceClient-update.zip** alongside the full installer ZIP. The updater verifies the publisher signature and every bundled file hash before installation; older clients without the updater need a one-time reinstall.
+Convergence 1.0 now publishes internal package version 1.5.0.6. This release includes the production relay compatibility fix, automatic monthly key rotation, 48-hour relay and ticket log rotation, cross-launcher voice-ban enforcement, authoritative team routing, and production observer support. Existing installations receive this package only after the updater is attached to the latest stable release. Release maintainers build with an increasing internal package version using `tools\Build-VoiceClient.ps1` in the source repository and attach **UT4VoiceClient-update.zip** alongside the full installer ZIP. The updater verifies the publisher signature and every bundled file hash before installation; older clients without the updater need a one-time reinstall.
+
+## Latest release changes
+
+- Restored compatibility between old and key-rotation-aware relay clients and servers.
+- Added production roster observation and fixed the relay observer-slot leak.
+- Added automatic ticket/key finalization and 48-hour log rotation for relay and ticket services.
+- Enforced voice bans across Convergence and community-launcher paths.
+- Added live-authoritative team routing and corrected spectator startup mute behavior.
+- Preserved the standalone account setup, friends list, ticket renewal, and in-game player mute features.
 
 ## Notes
 
-- In deathmatch, players in the same match share voice and speaking indicators. Team modes remain team-scoped; push-to-talk and player mute still apply.
+- In deathmatch, players in the same match share voice and speaking indicators. Team modes remain team-scoped; push-to-talk and player mute still apply. A trusted observer provides the live roster only when the relay operator supplies and enables it; the observer is not a public team-verification claim.
 - Windows SmartScreen/Defender may flag the installer or DLLs as "unknown" or suspicious on first download. Review any security warning and install only if you trust the software and its source.
 - The installer creates desktop shortcuts for the signed-in Windows user: **"UT4 Community Convergence Launcher"** launches the game, **"UT4 Convergence Account Setup"** manages account setup, **"UT4 Convergence Friends"** opens friends, and **"UT4 Convergence Uninstaller"** removes the client after confirmation.
 
