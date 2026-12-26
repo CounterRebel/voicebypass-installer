@@ -1,4 +1,4 @@
-# UT4 Community Convergence Launcher 1.0
+# UT4 Community Convergence Launcher 1.5
 
 An unofficial community launcher for Unreal Tournament 4 with friends and voice chat. It is not affiliated with or endorsed by Epic Games, Unreal Tournament, or Vivox.
 
