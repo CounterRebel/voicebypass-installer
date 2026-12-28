@@ -30,14 +30,19 @@ This client requires logging into the master server to use the voice service:
 
 The **UT4 Community Convergence Launcher** shortcut checks the latest stable release before each launch. New signed client packages require confirmation; approve the Windows administrator prompt when required. Saved accounts are preserved. Updates never replace files while UT4 is running. If the check or installation fails, an error is shown and UT4 does not start.
 
-Convergence 1.0 now publishes internal package version 1.5.0.26. This release includes the room-aware microphone lifecycle: capture is force-open outside tracked matches, while the in-game Voice Chat checkbox and PTT state control capture inside a match. It also retains the signed updater, per-account relay transport keys, authenticated speaker identity, and hardened session credential handling. Existing installations receive this package through the signed updater attached to the latest stable release. Release maintainers build with an increasing internal package version using tools\Build-VoiceClient.ps1 in the source repository and attach **UT4VoiceClient-update.zip** alongside the full installer ZIP. The updater verifies the publisher signature and every bundled file hash before installation; older clients without the updater need a one-time reinstall.
+The latest signed package is version 1.5.0.26. It includes the room-aware microphone lifecycle: capture is force-open outside tracked matches, while the in-game Voice Chat checkbox and PTT state control capture inside a match. It also includes the verified HTTPS ticket-service endpoint, stale host repair, the seven-entry signed updater contract, per-account relay transport keys, authenticated speaker identity, and hardened session credential handling. Existing installations receive this package through the signed updater attached to the latest stable release. Release maintainers build with an increasing internal package version using tools\Build-VoiceClient.ps1 in the source repository and attach **UT4VoiceClient-update.zip** alongside the full installer ZIP. The updater verifies the publisher signature and every bundled file hash before installation; older clients without the updater need a one-time reinstall.
 
 ## Latest release changes
 
+- Added strict ticket-service host validation with automatic repair of stale sslip.io and numeric-IP overrides.
+- Restored the original seven-entry signed updater contract for compatibility with older launchers.
+- Removed the unnecessary bundled curl payload after confirming the stale hostname was the enrollment failure's root cause.
+- Forced standalone enrollment to use TLS 1.2 and added exact WinHTTP/Schannel diagnostics for remaining secure-channel failures.
 - Added per-account relay transport credentials derived from the authenticated account.
 - Rewrote routed speaker identity from the verified account ticket instead of trusting client-supplied identity.
 - Disabled verbose voice tracing by default and retained bounded log cleanup.
 - Added room-aware microphone lifecycle handling: force-open outside matches, then Voice Chat checkbox/PTT control in-game.
+- Fixed standalone voice startup to use its saved legacy ticket and transport key instead of the separate launcher's isolated session file.
 - Hardened isolated per-launch voice session loading against expired tickets and non-absolute paths.
 - Hardened friends-list handling for unresolved, duplicate, and malformed player ids.
 - Kept compatibility with authoritative team routing, observer support, voice bans, ticket renewal, and the friends list.
