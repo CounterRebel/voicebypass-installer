@@ -1,16 +1,16 @@
-# UT4 Community Convergence Launcher 1.5.0.32
+# UT4 Community Convergence Launcher 1.5.0.33
 
 An unofficial community launcher for Unreal Tournament 4 with friends and voice chat. It is not affiliated with or endorsed by Epic Games, Unreal Tournament, or Vivox.
 
 ## Download
 
-Download the full installer: [UT4 Community Convergence Launcher 1.5.0.32.zip](https://github.com/CounterRebel/voicebypass-installer/raw/refs/heads/main/UT4.Community.Convergence.Launcher.1.5.0.32.zip). Previous releases remain available on the [Releases page](https://github.com/CounterRebel/voicebypass-installer/releases/latest).
+Download the full installer: [UT4 Community Convergence Launcher 1.5.0.33.zip](https://github.com/CounterRebel/voicebypass-installer/raw/refs/heads/main/UT4.Community.Convergence.Launcher.1.5.0.33.zip). Previous releases remain available on the [Releases page](https://github.com/CounterRebel/voicebypass-installer/releases/latest).
 
 **Do not download `UT4VoiceClient-update.zip` for installation.** That file is for the client's automatic updater. If you downloaded it by mistake, download the full installer above instead.
 
 ## Installation
 
-1. Download and extract `UT4.Community.Convergence.Launcher.1.5.0.32.zip`.
+1. Download and extract `UT4.Community.Convergence.Launcher.1.5.0.33.zip`.
 2. Run `UT4VoiceClient-GUI-Installer.exe` (right-click → *Run as administrator* if prompted).
 3. If UT4 is installed in its default location, the installer will auto-detect the folder for you. If it isn't found automatically, you'll be asked to pick your UT4 installation folder manually.
 4. After installation, choose **Yes** to open account setup and start UT4, or **No** to close the installer.
@@ -30,7 +30,7 @@ This client requires logging into the master server to use the voice service:
 
 The **UT4 Community Convergence Launcher** shortcut checks the latest stable release before each launch. New signed client packages require confirmation; approve the Windows administrator prompt when required. Saved accounts are preserved. Updates never replace files while UT4 is running. If the check or installation fails, an error is shown and UT4 does not start.
 
-The latest signed package is version 1.5.0.32. It keeps the microphone force-muted in the main menu, hub, lobby, and every other state outside a live game-server room. Once joined to a live room, the in-game Voice Chat checkbox and PTT state control capture; leaving the room mutes it again. It also includes the verified HTTPS ticket-service endpoint, stale host repair, the seven-entry signed updater contract, per-account relay transport keys, authenticated speaker identity, and hardened session credential handling. Existing installations receive this package through the signed updater attached to the latest stable release. Release maintainers build with an increasing internal package version using tools\Build-VoiceClient.ps1 in the source repository and attach **UT4VoiceClient-update.zip** alongside the full installer ZIP. The updater verifies the publisher signature and every bundled file hash before installation; older clients without the updater need a one-time reinstall.
+The latest signed package is version 1.5.0.33. It keeps the microphone force-muted in the main menu, hub, lobby, and every other state outside a live game-server room. Once joined to a live room, the in-game Voice Chat checkbox and PTT state control capture; leaving the room mutes it again. It also starts fail-closed inside the room until UT4 sends an explicit microphone-unmute request, and a later session-add cannot bypass an unticked Voice Chat checkbox. It includes the verified HTTPS ticket-service endpoint, stale host repair, the seven-entry signed updater contract, per-account relay transport keys, authenticated speaker identity, and hardened session credential handling. Existing installations receive this package through the signed updater attached to the latest stable release. Release maintainers build with an increasing internal package version using tools\Build-VoiceClient.ps1 in the source repository and attach **UT4VoiceClient-update.zip** alongside the full installer ZIP. The updater verifies the publisher signature and every bundled file hash before installation; older clients without the updater need a one-time reinstall.
 
 ## Latest release changes
 
@@ -41,7 +41,8 @@ The latest signed package is version 1.5.0.32. It keeps the microphone force-mut
 - Added per-account relay transport credentials derived from the authenticated account.
 - Rewrote routed speaker identity from the verified account ticket instead of trusting client-supplied identity.
 - Disabled verbose voice tracing by default and retained bounded log cleanup.
-- Added room-aware microphone lifecycle handling: mute outside live game-server rooms, then let the Voice Chat checkbox/PTT control audio in-room; leaving the room mutes it again.
+- Added room-aware microphone lifecycle handling: mute outside live game-server rooms, start muted in-room until UT4 explicitly unmutes, and mute again after leaving.
+- Made the Voice Chat checkbox a direct capture gate so session-add cannot reopen an unticked microphone.
 - Fixed standalone voice startup to use its saved legacy ticket and transport key instead of the separate launcher's isolated session file.
 - Hardened isolated per-launch voice session loading against expired tickets and non-absolute paths.
 - Hardened friends-list handling for unresolved, duplicate, and malformed player ids.
