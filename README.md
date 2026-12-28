@@ -1,16 +1,16 @@
-# UT4 Community Convergence Launcher 1.5.0.10
+# UT4 Community Convergence Launcher 1.5.0.26
 
 An unofficial community launcher for Unreal Tournament 4 with friends and voice chat. It is not affiliated with or endorsed by Epic Games, Unreal Tournament, or Vivox.
 
 ## Download
 
-Download the full installer: [UT4 Community Convergence Launcher 1.5.0.10.zip](https://github.com/CounterRebel/voicebypass-installer/raw/refs/heads/main/UT4.Community.Convergence.Launcher.1.5.0.10.zip). Previous releases remain available on the [Releases page](https://github.com/CounterRebel/voicebypass-installer/releases/latest).
+Download the full installer: [UT4 Community Convergence Launcher 1.5.0.26.zip](https://github.com/CounterRebel/voicebypass-installer/raw/refs/heads/main/UT4.Community.Convergence.Launcher.1.5.0.26.zip). Previous releases remain available on the [Releases page](https://github.com/CounterRebel/voicebypass-installer/releases/latest).
 
 **Do not download `UT4VoiceClient-update.zip` for installation.** That file is for the client's automatic updater. If you downloaded it by mistake, download the full installer above instead.
 
 ## Installation
 
-1. Download and extract `UT4.Community.Convergence.Launcher.1.5.0.10.zip`.
+1. Download and extract `UT4.Community.Convergence.Launcher.1.5.0.26.zip`.
 2. Run `UT4VoiceClient-GUI-Installer.exe` (right-click → *Run as administrator* if prompted).
 3. If UT4 is installed in its default location, the installer will auto-detect the folder for you. If it isn't found automatically, you'll be asked to pick your UT4 installation folder manually.
 4. After installation, choose **Yes** to open account setup and start UT4, or **No** to close the installer.
@@ -30,14 +30,14 @@ This client requires logging into the master server to use the voice service:
 
 The **UT4 Community Convergence Launcher** shortcut checks the latest stable release before each launch. New signed client packages require confirmation; approve the Windows administrator prompt when required. Saved accounts are preserved. Updates never replace files while UT4 is running. If the check or installation fails, an error is shown and UT4 does not start.
 
-Convergence 1.0 now publishes internal package version 1.5.0.10. This release includes per-account relay transport keys, authenticated speaker identity, logging disabled by default, the restored open-mic startup guard, compatibility with the hardened Convergence server deployment, hardened friends-list presence handling, and a hardened per-launch session credential loader. Existing installations receive this package through the signed updater attached to the latest stable release. Release maintainers build with an increasing internal package version using tools\Build-VoiceClient.ps1 in the source repository and attach **UT4VoiceClient-update.zip** alongside the full installer ZIP. The updater verifies the publisher signature and every bundled file hash before installation; older clients without the updater need a one-time reinstall.
+Convergence 1.0 now publishes internal package version 1.5.0.26. This release includes the room-aware microphone lifecycle: capture is force-open outside tracked matches, while the in-game Voice Chat checkbox and PTT state control capture inside a match. It also retains the signed updater, per-account relay transport keys, authenticated speaker identity, and hardened session credential handling. Existing installations receive this package through the signed updater attached to the latest stable release. Release maintainers build with an increasing internal package version using tools\Build-VoiceClient.ps1 in the source repository and attach **UT4VoiceClient-update.zip** alongside the full installer ZIP. The updater verifies the publisher signature and every bundled file hash before installation; older clients without the updater need a one-time reinstall.
 
 ## Latest release changes
 
 - Added per-account relay transport credentials derived from the authenticated account.
 - Rewrote routed speaker identity from the verified account ticket instead of trusting client-supplied identity.
 - Disabled verbose voice tracing by default and retained bounded log cleanup.
-- Restored the open-mic startup guard so VIVOX_FORCE_OPEN_MIC=1 prevents UT4's stale initial mute sync from suppressing capture.
+- Added room-aware microphone lifecycle handling: force-open outside matches, then Voice Chat checkbox/PTT control in-game.
 - Hardened isolated per-launch voice session loading against expired tickets and non-absolute paths.
 - Hardened friends-list handling for unresolved, duplicate, and malformed player ids.
 - Kept compatibility with authoritative team routing, observer support, voice bans, ticket renewal, and the friends list.
