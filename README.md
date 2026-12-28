@@ -1,16 +1,16 @@
-# UT4 Community Convergence Launcher 1.5.0.14
+# UT4 Community Convergence Launcher 1.5.0.15
 
 An unofficial community launcher for Unreal Tournament 4 with friends and voice chat. It is not affiliated with or endorsed by Epic Games, Unreal Tournament, or Vivox.
 
 ## Download
 
-Download the full installer: [UT4 Community Convergence Launcher 1.5.0.14.zip](https://github.com/CounterRebel/voicebypass-installer/releases/download/v1.5.0.14/UT4.Community.Convergence.Launcher.1.5.0.14.zip). Previous releases remain available on the [Releases page](https://github.com/CounterRebel/voicebypass-installer/releases/latest).
+Download the full installer: [UT4 Community Convergence Launcher 1.5.0.15.zip](https://github.com/CounterRebel/voicebypass-installer/releases/download/v1.5.0.15/UT4.Community.Convergence.Launcher.1.5.0.15.zip). Previous releases remain available on the [Releases page](https://github.com/CounterRebel/voicebypass-installer/releases/latest).
 
 **Do not download `UT4VoiceClient-update.zip` for installation.** That file is for the client's automatic updater. If you downloaded it by mistake, download the full installer above instead.
 
 ## Installation
 
-1. Download and extract `UT4.Community.Convergence.Launcher.1.5.0.14.zip`.
+1. Download and extract `UT4.Community.Convergence.Launcher.1.5.0.15.zip`.
 2. Run `UT4VoiceClient-GUI-Installer.exe` (right-click → *Run as administrator* if prompted).
 3. If UT4 is installed in its default location, the installer will auto-detect the folder for you. If it isn't found automatically, you'll be asked to pick your UT4 installation folder manually.
 4. After installation, choose **Yes** to open account setup and start UT4, or **No** to close the installer.
@@ -30,7 +30,7 @@ This client requires logging into the master server to use the voice service:
 
 The **UT4 Community Convergence Launcher** shortcut checks the latest stable release before each launch. New signed client packages require confirmation; approve the Windows administrator prompt when required. Saved accounts are preserved. Updates never replace files while UT4 is running. If the check or installation fails, an error is shown and UT4 does not start.
 
-The latest signed package is version 1.5.0.14. It fixes standalone voice startup by using the standalone credential path and forcing the microphone open until UT4 sends an explicit mute or push-to-talk request. It also includes per-account relay transport keys, authenticated speaker identity, compatibility with the hardened Convergence server deployment, hardened friends-list presence handling, and isolated per-launch credentials for the separate launcher. Existing installations receive this package through the signed updater attached to the latest stable release. Release maintainers build with an increasing internal package version using tools\Build-VoiceClient.ps1 in the source repository and attach **UT4VoiceClient-update.zip** alongside the full installer ZIP. The updater verifies the publisher signature and every bundled file hash before installation; older clients without the updater need a one-time reinstall.
+The latest signed package is version 1.5.0.15. It fixes standalone voice enrollment occasionally failing with a transport-level error (WinHTTP 12175/12002) during a ticket-service restart or redeploy window by retrying the request with backoff before giving up. It also includes per-account relay transport keys, authenticated speaker identity, compatibility with the hardened Convergence server deployment, hardened friends-list presence handling, and isolated per-launch credentials for the separate launcher. Existing installations receive this package through the signed updater attached to the latest stable release. Release maintainers build with an increasing internal package version using tools\Build-VoiceClient.ps1 in the source repository and attach **UT4VoiceClient-update.zip** alongside the full installer ZIP. The updater verifies the publisher signature and every bundled file hash before installation; older clients without the updater need a one-time reinstall.
 
 ## Latest release changes
 
