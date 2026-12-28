@@ -1,16 +1,16 @@
-# UT4 Community Convergence Launcher 1.5.0.23
+# UT4 Community Convergence Launcher 1.5.0.25
 
 An unofficial community launcher for Unreal Tournament 4 with friends and voice chat. It is not affiliated with or endorsed by Epic Games, Unreal Tournament, or Vivox.
 
 ## Download
 
-Download the full installer: [UT4 Community Convergence Launcher 1.5.0.23.zip](https://github.com/CounterRebel/voicebypass-installer/releases/download/v1.5.0.23/UT4.Community.Convergence.Launcher.1.5.0.23.zip). Previous releases remain available on the [Releases page](https://github.com/CounterRebel/voicebypass-installer/releases/latest).
+Download the full installer: [UT4 Community Convergence Launcher 1.5.0.25.zip](https://github.com/CounterRebel/voicebypass-installer/releases/download/v1.5.0.25/UT4.Community.Convergence.Launcher.1.5.0.25.zip). Previous releases remain available on the [Releases page](https://github.com/CounterRebel/voicebypass-installer/releases/latest).
 
 **Do not download `UT4VoiceClient-update.zip` for installation.** That file is for the client's automatic updater. If you downloaded it by mistake, download the full installer above instead.
 
 ## Installation
 
-1. Download and extract `UT4.Community.Convergence.Launcher.1.5.0.23.zip`.
+1. Download and extract `UT4.Community.Convergence.Launcher.1.5.0.25.zip`.
 2. Run `UT4VoiceClient-GUI-Installer.exe` (right-click → *Run as administrator* if prompted).
 3. If UT4 is installed in its default location, the installer will auto-detect the folder for you. If it isn't found automatically, you'll be asked to pick your UT4 installation folder manually.
 4. After installation, choose **Yes** to open account setup and start UT4, or **No** to close the installer.
@@ -30,11 +30,13 @@ This client requires logging into the master server to use the voice service:
 
 The **UT4 Community Convergence Launcher** shortcut checks the latest stable release before each launch. New signed client packages require confirmation; approve the Windows administrator prompt when required. Saved accounts are preserved. Updates never replace files while UT4 is running. If the check or installation fails, an error is shown and UT4 does not start.
 
-The latest signed package is version 1.5.0.23. It fixes process-specific Windows voice-enrollment TLS failures by bundling an official curl for Windows build that uses LibreSSL after the native WinHTTP and WinINet transports fail. The bundled transport is installed beside the voice client, so it works with default and custom UT4 installation folders without relying on Windows Schannel or disabling certificate validation. The bundled fallback uses TLS 1.2 and HTTP/1.1 for compatibility with the voice endpoint. The one-time enrollment code is piped through standard input, never written to disk or exposed in the process command line, while normal certificate and hostname validation remains enabled. It also includes per-account relay transport keys, authenticated speaker identity, compatibility with the hardened Convergence server deployment, hardened friends-list presence handling, and isolated per-launch credentials for the separate launcher. Existing installations receive this package through the signed updater attached to the latest stable release. Release maintainers build with an increasing internal package version using tools\Build-VoiceClient.ps1 in the source repository and attach **UT4VoiceClient-update.zip** alongside the full installer ZIP. The updater verifies the publisher signature and every bundled file hash before installation; older clients without the updater need a one-time reinstall.
+The latest signed package is version 1.5.0.25. It defaults voice enrollment to the verified `voice.ut4convergence.com` HTTPS endpoint, automatically repairs legacy `sslip.io` and numeric-IP ticket-host overrides, rejects unknown ticket hosts and non-443 ports, and leaves voice relay settings unchanged. Certificate and hostname validation remain enabled. The signed updater has also returned to the original seven-entry archive contract, so older launchers can install the repair instead of rejecting the package. Saved accounts remain preserved, and the updater verifies the publisher signature and every bundled file hash before installation.
 
 ## Latest release changes
 
-- Bundled a signed official curl for Windows build using LibreSSL as the final /enroll fallback when process-specific Schannel or LSA failures affect WinHTTP, WinINet, and System32 curl.\n- Pinned the bundled fallback to TLS 1.2 and HTTP/1.1 and replaced the empty game-path PowerShell error with a clear launcher message.
+- Added strict ticket-service host validation with automatic repair of stale sslip.io and numeric-IP overrides.
+- Restored the original seven-entry signed updater contract for compatibility with older launchers.
+- Removed the unnecessary bundled curl payload after confirming the stale hostname was the enrollment failure's root cause.
 - Forced standalone enrollment to use TLS 1.2 and added exact WinHTTP/Schannel diagnostics for remaining secure-channel failures.
 - Added per-account relay transport credentials derived from the authenticated account.
 - Rewrote routed speaker identity from the verified account ticket instead of trusting client-supplied identity.
