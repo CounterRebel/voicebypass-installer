@@ -26,6 +26,39 @@ This client requires logging into the master server to use the voice service:
 - If automatic login can't complete (for example, saved credentials are missing or out of date), the launcher shows a warning and does not start UT4.
 - Run **"UT4 Convergence Account Setup"** again if you change your password or automatic login fails.
 
+## How login and keys work
+
+### Login
+
+1. **First setup:** you type your UT4 master server username and password in the console window. They are encrypted with Windows DPAPI, so only your Windows user on that PC can decrypt them.
+2. **Each launch:** the client sends them over HTTPS to the UT4 master server, which returns an access token.
+3. **Voice enrollment:** the client uses that token to get a one-time exchange code and sends only the code to `voice.ut4convergence.com`.
+4. **Verification:** the voice server redeems the code with the master server, gets your account ID and checks the ban list.
+5. **Game login:** the client gets a second one-time code and passes it to UT4, so the game starts already logged in.
+
+The voice server never receives your password. Redeeming the code does give it a temporary access token for your account, so you are trusting whoever runs the voice server.
+
+### What you get
+
+| Item | What it is | What it is for |
+| --- | --- | --- |
+| Ticket | Your account ID and an expiry time, signed with the server's secret ticket key | Proves who you are. Lasts 6 hours by default |
+| Relay key | A 256-bit key calculated from the server's ticket key and your account ID | Connects to the voice relay and sets up encryption |
+
+Both are saved encrypted with DPAPI. The server's ticket key never leaves the server.
+
+When you connect, the relay recalculates your key from your account ID. Both sides prove they hold it without sending it, then derive new AES-256-GCM session keys for that connection. One player's key does not work for another account. While UT4 is running, the client gets a new ticket and relay key every 2 hours.
+
+### Key rotation
+
+The server installer schedules a daily check of the server's secret keys:
+
+1. Every 30 days the server generates a new ticket key and relay key, keeps the old ones as "previous", and restarts the voice services.
+2. For 48 hours both old and new keys are accepted.
+3. After that the old keys are deleted and the services restart again.
+
+Your relay key changes along with the ticket key. The client picks up the new one at its next launch or renewal, so you do not need to do anything. Voice disconnects briefly during each restart.
+
 ## Automatic updates
 
 The **UT4 Community Convergence Launcher** shortcut checks the latest stable release before each launch. New signed client packages require confirmation; approve the Windows administrator prompt when required. Saved accounts are preserved. Updates never replace files while UT4 is running. If the check or installation fails, an error is shown and UT4 does not start.
